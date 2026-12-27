@@ -1,5 +1,5 @@
 // Sparar hela spelet på telefonen så att det går att spela utan nät. Byt V vid varje ny version.
-const V = 'spel-a0d3f9d0706d';
+const V = 'spel-4d2610705728';
 const FILES = ['./', 'start.js', 'spel.bin', 'icon-180.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(V);
