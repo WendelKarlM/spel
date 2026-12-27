@@ -2,6 +2,7 @@
 const KEY = 'spel-nyckel', msg = document.querySelector('#msg'), form = document.querySelector('#code');
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const kept = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+const L = (sv, no) => (/^(no|nb|nn)\b/i.test(navigator.language) ? no : sv);
 let data;
 async function open(code) {
   if (!/^[\w-]{22}$/.test(code || '')) return false;
@@ -28,8 +29,8 @@ async function open(code) {
 const ask = text => { msg.textContent = text; form.hidden = false; };
 form.addEventListener('submit', async e => {
   e.preventDefault(); const t = form.elements.k.value.trim();
-  if (!await open(t.split('#').pop())) ask('Den koden stämmer inte. Klistra in hela länken du fick.');
+  if (!await open(t.split('#').pop())) ask(L('Den koden stämmer inte. Klistra in hela länken du fick.', 'Den koden stemmer ikke. Lim inn hele lenken du fikk.'));
 });
 try {
-  if (!await open(location.hash.slice(1)) && !await open(kept())) ask('Du behöver hela länken för att öppna spelet. Har du den kan du klistra in den här.');
-} catch { ask('Spelet kunde inte laddas. Kolla nätet och försök igen.'); }
+  if (!await open(location.hash.slice(1)) && !await open(kept())) ask(L('Du behöver hela länken för att öppna spelet. Har du den kan du klistra in den här.', 'Du trenger hele lenken for å åpne spillet. Har du den, kan du lime den inn her.'));
+} catch { ask(L('Spelet kunde inte laddas. Kolla nätet och försök igen.', 'Spillet kunne ikke lastes. Sjekk nettet og prøv igjen.')); }
