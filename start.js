@@ -15,7 +15,7 @@ async function open(code) {
   if (location.hash.slice(1) !== code) history.replaceState(null, '', '#' + code); // så att ikonen på hemskärmen får med nyckeln
   document.title = game.title;
   document.querySelector('meta[name="apple-mobile-web-app-title"]').content = game.short;
-  if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) { // Android installerar appen från det här, iPhone tar länken som den är
+  if (!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) { // Android installerar appen från det här; iPhone och iPad (som säger att den är en Mac) tar länken som den är
     const at = p => new URL(p, location.href.split('#')[0]).href;
     const m = { name: game.title, short_name: game.short, lang: 'sv', id: at('./'), start_url: at('./') + '#' + code, scope: at('./'), display: 'standalone', orientation: 'portrait', background_color: '#4fb8f5', theme_color: '#4fb8f5', icons: [180, 512].map(n => ({ src: at(`icon-${n}.png`), sizes: `${n}x${n}`, type: 'image/png' })) };
     const l = document.createElement('link'); l.rel = 'manifest'; l.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' })); document.head.append(l);
