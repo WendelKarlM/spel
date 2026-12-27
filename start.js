@@ -22,7 +22,7 @@ async function open(code) {
     const l = document.createElement('link'); l.rel = 'manifest'; l.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' })); document.head.append(l);
   }
   const css = document.createElement('style'); css.textContent = game.css; document.head.append(css);
-  document.body.innerHTML = game.body;
+  document.body.innerHTML = game.body; globalThis.__topp = game.topp;
   await import(URL.createObjectURL(new Blob([game.js], { type: 'text/javascript' })));
   return true;
 }
